@@ -1,6 +1,6 @@
 Tactician-for-Laravel is a wrapper for the PHPLeague pacakage Tactician.
 
-1. Installation
+1. [Installation](https://github.com/vsruby91/tactician-for-laravel/wiki/Installation)
 2. Configuration
 3. Usage
 4. Extending
