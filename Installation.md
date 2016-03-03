@@ -10,7 +10,7 @@ $ composer require gearhub/tactician-for-laravel
 or you can edit your ```composer.json``` with:
 ```json
 "require": {
-    "gearhub/tactician-for-laravel": "1.*"
+    "gearhub/tactician-for-laravel": "^1.0.0"
 }
 ```
 
