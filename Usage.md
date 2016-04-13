@@ -1,12 +1,12 @@
 To dispatch commands you need to use the ```GearHub\Tactician\DispatchesCommands``` trait with the class you would like to dispatch them from.
 
 DispatchesCommands has three methods that you can use:
-+ dispatch
-+ dispatchFrom
-+ dispatchFromArray
++ dispatchCommand
++ dispatchCommandFrom
++ dispatchCommandFromArray
 
-###Dispatch
-To use dispatch, all that is needed to to create a new command object and pass it to the dispatch method.
+###DispatchCommand
+To use dispatchCommand, all that is needed to to create a new command object and pass it to the dispatchCommand method.
 ```php
 use App\Http\Controllers\Controller;
 use GearHub\Tactician\DispatchesCommands;
@@ -19,13 +19,13 @@ class TaskController extends Controller
     public function store(Request $request)
     {
         $command = new AddTaskCommand($request->get('task'));
-        $this->dispatch($command);
+        $this->dispatchCommand($command);
     }
 }
 ```
 
-###DispatchFrom
-To use dispatchFrom, it accepts a string of the command class name and an object that implements ```ArrayAccess```. It will then marshal all of the input from the request to the correct command construct arguments.
+###DispatchCommandFrom
+To use dispatchCommandFrom, it accepts a string of the command class name and an object that implements ```ArrayAccess```. It will then marshal all of the input from the request to the correct command construct arguments.
 ```php
 use App\Http\Controllers\Controller;
 use GearHub\Tactician\DispatchesCommands;
@@ -37,11 +37,11 @@ class TaskController extends Controller
    
     public function store(Request $request)
     {
-        $this->dispatchFrom(AddTaskCommand::class, $request);
+        $this->dispatchCommandFrom(AddTaskCommand::class, $request);
     }
 }
 ```
-DispatchFrom also accepts a third optional argument that is an array. It can pass in other keyed values to add to the command but it will also override any Request values with the same key.
+DispatchCommandFrom also accepts a third optional argument that is an array. It can pass in other keyed values to add to the command but it will also override any Request values with the same key.
 ```php
 use App\Http\Controllers\Controller;
 use GearHub\Tactician\DispatchesCommands;
@@ -53,13 +53,13 @@ class TaskController extends Controller
    
     public function update(Request $request, $id)
     {
-        $this->dispatchFrom(AddTaskCommand::class, $request, ['id' => $id]);
+        $this->dispatchCommandFrom(AddTaskCommand::class, $request, ['id' => $id]);
     }
 }
 ```
 
-###DispatchFromArray
-To use dispatchFromArray, it accepts a string of the command class name and an array.
+###DispatchCommandFromArray
+To use dispatchCommandFromArray, it accepts a string of the command class name and an array.
 ```php
 use App\Http\Controllers\Controller;
 use GearHub\Tactician\DispatchesCommands;
@@ -71,7 +71,7 @@ class TaskController extends Controller
    
     public function store(Request $request)
     {
-        $this->dispatchFromArray(AddTaskCommand::class, ['task' => $request->get('task')]);
+        $this->dispatchCommandFromArray(AddTaskCommand::class, ['task' => $request->get('task')]);
     }
 }
 ```
